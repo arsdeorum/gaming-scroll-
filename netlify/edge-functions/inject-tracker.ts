@@ -11,10 +11,10 @@ export default async (request: Request, context: Context) => {
   // language's page, which carries only that language's text (see build.mjs).
   const url = new URL(request.url);
   const want = url.searchParams.get("lang");
-  if (want === "es" || want === "ru" || want === "en") {
+  if (want === "es" || want === "ru" || want === "it" || want === "en") {
     const term = /terminal/.test(url.pathname) || url.pathname === "/index.html";
     const target = (want === "en" ? "" : "/" + want) + (term ? "/terminal/" : "/");
-    const m = url.pathname.match(/^\/(es|ru)(\/|$)/);
+    const m = url.pathname.match(/^\/(es|ru|it)(\/|$)/);
     const cur = m ? m[1] : "en";
     if (cur !== want) {
       url.searchParams.delete("lang");
@@ -29,7 +29,7 @@ export default async (request: Request, context: Context) => {
 
   if (!html.includes('rel="manifest"')) {
     const path = new URL(request.url).pathname;
-    const daily = !(/^\/(es\/|ru\/)?terminal/.test(path) || path === "/index.html");
+    const daily = !(/^\/(es\/|ru\/|it\/)?terminal/.test(path) || path === "/index.html");
     const lang = /^\/es(\/|$)/.test(path) ? "es" : /^\/ru(\/|$)/.test(path) ? "ru" : "";
     const theme = daily
       ? '<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">' +
@@ -53,28 +53,30 @@ export default async (request: Request, context: Context) => {
   //    canonical, language alternates), per page and language, before </head>.
   if (!html.includes('property="og:title"')) {
     const path = new URL(request.url).pathname;
-    const term = /^\/(es\/|ru\/)?terminal/.test(path) || path === "/index.html";
-    const lang = /^\/es(\/|$)/.test(path) ? "es" : /^\/ru(\/|$)/.test(path) ? "ru" : "en";
+    const term = /^\/(es\/|ru\/|it\/)?terminal/.test(path) || path === "/index.html";
+    const lang = /^\/es(\/|$)/.test(path) ? "es" : /^\/ru(\/|$)/.test(path) ? "ru" : /^\/it(\/|$)/.test(path) ? "it" : "en";
     const SITE = "https://gamingscroll.net";
     const at = (l: string) => SITE + (l === "en" ? "" : "/" + l) + (term ? "/terminal/" : "/");
     const DESC: Record<string, string> = {
       en: "Regulatory news on regulated gambling markets worldwide, written from official sources: regulators, gazettes, parliaments and courts. Updated every day.",
       es: "Noticias regulatorias de los mercados de juego regulados de todo el mundo, a partir de fuentes oficiales: reguladores, boletines oficiales, parlamentos y tribunales. Actualización diaria.",
       ru: "Регуляторные новости рынков азартных игр по всему миру на основе официальных источников: регуляторов, официальных изданий, парламентов и судов. Обновляется ежедневно.",
+      it: "Notizie regolamentari sui mercati del gioco regolamentato in tutto il mondo, scritte a partire da fonti ufficiali: regolatori, gazzette ufficiali, parlamenti e tribunali. Aggiornate ogni giorno.",
     };
-    const LOCALE: Record<string, string> = { en: "en_GB", es: "es_ES", ru: "ru_RU" };
+    const LOCALE: Record<string, string> = { en: "en_GB", es: "es_ES", ru: "ru_RU", it: "it_IT" };
     const ALT: Record<string, string> = {
       en: "The Gaming Scroll: regulatory news on regulated gambling markets",
       es: "The Gaming Scroll: noticias regulatorias del juego regulado",
       ru: "The Gaming Scroll: регуляторные новости рынков азартных игр",
+      it: "The Gaming Scroll: notizie regolamentari sul gioco regolamentato",
     };
     const title = term ? "The Gaming Scroll Terminal" : "The Gaming Scroll Daily";
-    const img = SITE + "/icons/og-image-" + lang + ".png";
+    const img = SITE + "/icons/og-image-" + (lang === "it" ? "en" : lang) + ".png"; // no Italian card image yet
     const q = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
     const meta =
       '<meta name="description" content="' + q(DESC[lang]) + '">' +
       '<link rel="canonical" href="' + at(lang) + '">' +
-      ["en", "es", "ru"].map((l) => '<link rel="alternate" hreflang="' + l + '" href="' + at(l) + '">').join("") +
+      ["en", "es", "ru", "it"].map((l) => '<link rel="alternate" hreflang="' + l + '" href="' + at(l) + '">').join("") +
       '<link rel="alternate" hreflang="x-default" href="' + at("en") + '">' +
       '<meta property="og:type" content="website">' +
       '<meta property="og:site_name" content="The Gaming Scroll">' +
@@ -82,7 +84,7 @@ export default async (request: Request, context: Context) => {
       '<meta property="og:description" content="' + q(DESC[lang]) + '">' +
       '<meta property="og:url" content="' + at(lang) + '">' +
       '<meta property="og:locale" content="' + LOCALE[lang] + '">' +
-      ["en", "es", "ru"].filter((l) => l !== lang).map((l) => '<meta property="og:locale:alternate" content="' + LOCALE[l] + '">').join("") +
+      ["en", "es", "ru", "it"].filter((l) => l !== lang).map((l) => '<meta property="og:locale:alternate" content="' + LOCALE[l] + '">').join("") +
       '<meta property="og:image" content="' + img + '">' +
       '<meta property="og:image:width" content="1200">' +
       '<meta property="og:image:height" content="630">' +
@@ -115,6 +117,6 @@ export default async (request: Request, context: Context) => {
 };
 
 export const config: Config = {
-  path: ["/", "/index.html", "/terminal", "/terminal/", "/daily", "/daily/", "/daily/index.html", "/es", "/es/", "/es/terminal", "/es/terminal/", "/ru", "/ru/", "/ru/terminal", "/ru/terminal/"],
+  path: ["/", "/index.html", "/terminal", "/terminal/", "/daily", "/daily/", "/daily/index.html", "/es", "/es/", "/es/terminal", "/es/terminal/", "/ru", "/ru/", "/ru/terminal", "/ru/terminal/", "/it", "/it/", "/it/terminal", "/it/terminal/"],
   onError: "bypass",
 };
