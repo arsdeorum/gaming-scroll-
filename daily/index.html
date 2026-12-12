@@ -235,6 +235,66 @@ footer p{font-size:13px;color:var(--muted);margin:6px 0 0}
   .util .hide-s{display:none}
   .nav ul{justify-content:flex-start}
 }
+/* Design A (12 Dec 2026): two-column front page (lead and four stories, then a Latest list and the next key dates),
+   a dark figures ticker, no flag blocks, short region blocks, past key dates folded away. */
+.front .wrap{grid-template-columns:minmax(0,1fr) 340px}
+.front .c1{display:none!important}
+.front .c2{padding-left:0;padding-right:32px;border-right:1px solid var(--rule)}
+.front .c3{padding-left:28px;padding-right:0;border-left:0}
+.lead-art{display:grid;gap:12px;padding-bottom:24px;border-bottom:1px solid var(--rule)}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px}
+.four .item{border:0;padding:0}
+.four .item h3{font-size:21px;line-height:1.25}
+.four .dek{font-size:15px}
+.mk{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--navy)}
+.lrow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.35}
+.lrow .dt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+.kd{margin-top:18px;background:var(--salmon);padding:18px;border-radius:3px;display:grid;gap:10px}
+.kd h2{font-size:20px;font-weight:800}
+.kd .row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:0;border:0;background:none;color:var(--ink);font:15px/1.35 var(--sans);text-align:left;cursor:pointer}
+.kd .row .d{color:var(--red)}
+.kd .all{justify-self:start;padding:4px 0;border:0;background:none;color:var(--navy);font:600 14px var(--sans);cursor:pointer}
+@media (hover:hover) and (pointer:fine){.lrow:hover .t,.rrow:hover .t,.kd .row:hover span{color:var(--navy)}}
+.strip{background:#14181F;border-bottom:0}
+:root[data-theme="dark"] .strip{background:#1A212B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .strip{background:#1A212B}}
+.strip .q{display:flex;align-items:baseline;gap:8px;padding:9px 0;margin-right:30px;border-right:0;color:#ECE7E2}
+.strip .q span{font-size:13px;color:#B9B2AB}
+.strip .q b{font:700 14px var(--sans);color:#FFFFFF}
+.desk-list{display:none}
+.desk-grid{grid-template-columns:minmax(0,1fr)}
+.qa{max-width:880px}
+#regions{max-width:1200px;margin:0 auto;padding:30px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;align-items:start}
+#regions .rg-h{grid-column:1/-1;margin:0}
+#regions .rg-h h2{font-size:26px}
+#regions .region .wrap{padding:0;max-width:none}
+#regions .region .sec-h h2{font-size:20px}
+.rlist{display:grid}
+.rrow{display:block;padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.35}
+.rlist .rrow.xtra{display:none}
+.rlist.open .rrow.xtra{display:block}
+.rlist.cols{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}
+#cal tr.past,#cal tr.later{display:none}
+.lower.showpast #cal tr.past,.lower.showpast #cal tr.later{display:table-row}
+.pastbtn{margin:14px 0 0;font:600 14px var(--sans);color:var(--navy);background:none;border:1px solid var(--navy);border-radius:3px;padding:8px 14px;cursor:pointer}
+.btn,.langs button{min-height:36px}
+@media (max-width:1000px){
+  .front .wrap{grid-template-columns:minmax(0,1fr) 300px}
+  #regions,.rlist.cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .front .wrap{grid-template-columns:1fr}
+  .front .c2{padding-right:0;border-right:0}
+  .front .c3{padding-left:0;margin-top:8px;border-top:0!important;padding-top:0!important}
+  .util .wrap{gap:8px 12px}
+  .util .r{gap:6px}
+  .btn{white-space:nowrap;padding:5px 10px}
+  .mast .sub{gap:4px 10px;font-size:12px}
+  .four,#regions,.rlist.cols{grid-template-columns:1fr}
+  .nav ul{mask-image:linear-gradient(90deg,#000 82%,transparent)}
+  .btn,.langs button{min-height:44px}
+  .langs button{min-width:40px}
+}
 </style>
 
 <div class="util"><div class="wrap">
@@ -267,7 +327,7 @@ footer p{font-size:13px;color:var(--muted);margin:6px 0 0}
 <section class="front" id="sec-front"><div class="wrap">
   <div class="col c1" id="c1"></div>
   <div class="col c2 lead" id="c2"></div>
-  <div class="col c3"><div class="sec-h"><h2>Briefs</h2></div><div id="c3" style="display:grid;gap:14px"></div></div>
+  <div class="col c3"><div class="sec-h"><h2>Latest</h2></div><div id="c3" style="display:grid;gap:14px"></div></div>
 </div></section>
 
 <section class="desk" id="sec-tax"><div class="wrap">
@@ -401,7 +461,7 @@ if(ES){
   at(".nav","aria-label","Secciones"); at(".strip","aria-label","Cifras clave");
   tx(".breaking .kicker","Hoy");
   { const a=document.querySelector(".breaking a[data-id]"); const s=a&&DATA.stories.find(x=>x.id===a.dataset.id); if(s) a.textContent=s.t; }
-  tx(".front .c3 .sec-h h2","Breves");
+  tx(".front .c3 .sec-h h2","Lo último");
   tx("#sec-tax .sec-h h2","Normas e impuestos"); tx("#sec-tax .sec-h .r","Presupuestos, tipos impositivos y tasas");
   tx(".qa .kicker","Qué cambia para los operadores"); at(".qa","aria-label","Qué cambia para los operadores"); at("#qaTabs","aria-label","Elige un mercado"); tx("#qaMore","Leer la noticia completa");
   tx(".lower .sec-h h2","Fechas clave"); { const h=document.querySelectorAll(".lower .sec-h"); if(h[0]) h[0].querySelector(".r").textContent="Plazos de las noticias de este mes"; if(h[1]) h[1].querySelector("h2").textContent="Cómo trabajamos las fuentes"; }
@@ -424,7 +484,7 @@ if(IT){
   at(".nav","aria-label","Sezioni"); at(".strip","aria-label","Cifre chiave");
   tx(".breaking .kicker","Oggi");
   { const a=document.querySelector(".breaking a[data-id]"); const s=a&&DATA.stories.find(x=>x.id===a.dataset.id); if(s) a.textContent=s.t; }
-  tx(".front .c3 .sec-h h2","In breve");
+  tx(".front .c3 .sec-h h2","Le ultime");
   tx("#sec-tax .sec-h h2","Regole e fisco"); tx("#sec-tax .sec-h .r","Bilanci, aliquote e canoni");
   tx(".qa .kicker","Cosa cambia per gli operatori"); at(".qa","aria-label","Cosa cambia per gli operatori"); at("#qaTabs","aria-label","Scegli un mercato"); tx("#qaMore","Leggi la notizia completa");
   tx(".lower .sec-h h2","Date chiave"); { const h=document.querySelectorAll(".lower .sec-h"); if(h[0]) h[0].querySelector(".r").textContent="Scadenze dalle notizie di questo mese"; if(h[1]) h[1].querySelector("h2").textContent="Come lavoriamo con le fonti"; }
@@ -447,7 +507,7 @@ if(RU){
   at(".nav","aria-label","Разделы"); at(".strip","aria-label","Ключевые цифры");
   tx(".breaking .kicker","Сегодня");
   { const a=document.querySelector(".breaking a[data-id]"); const s=a&&DATA.stories.find(x=>x.id===a.dataset.id); if(s) a.textContent=s.t; }
-  tx(".front .c3 .sec-h h2","Коротко");
+  tx(".front .c3 .sec-h h2","Последние");
   tx("#sec-tax .sec-h h2","Правила и налоги"); tx("#sec-tax .sec-h .r","Бюджеты, налоговые ставки и сборы");
   tx(".qa .kicker","Что меняется для операторов"); at(".qa","aria-label","Что меняется для операторов"); at("#qaTabs","aria-label","Выберите рынок"); tx("#qaMore","Читать полностью");
   tx(".lower .sec-h h2","Ключевые даты"); { const h=document.querySelectorAll(".lower .sec-h"); if(h[0]) h[0].querySelector(".r").textContent="Сроки из новостей этого месяца"; if(h[1]) h[1].querySelector("h2").textContent="Как мы работаем с источниками"; }
@@ -520,45 +580,27 @@ function flag(mk){ const c = FLAGS[mk]; if(!c) return "";
   return `--flag:linear-gradient(90deg,${g});--fink:${light(c[0])?"#14181F":"#FFFFFF"}`; }
 /* Front page: picks the newest stories automatically on every update. */
 const FP = S.filter(s=>!s.brief&&!s.archive).map((s,i)=>[s,i]).sort((x,y)=>y[0].date.localeCompare(x[0].date)||x[1]-y[1]).map(x=>x[0]);
-const LEAD = FP[0], REL = FP.slice(1,4), SIDE = FP.slice(4,8), DUO = FP.slice(8,10);
-const MORE = FP.slice(10,16), POOL = FP.slice(16,28);
-$("c1").innerHTML = SIDE.map(s=>item(s)).join("");
+const LEAD = FP[0], FOUR = FP.slice(1,5), LATEST = FP.slice(5,13);
+/* Each story shows once on the front page; the region blocks below skip these. */
+const ONFRONT = new Set([LEAD,...FOUR,...LATEST].filter(Boolean).map(s=>s.id));
+const short = d => { const [y,m,dd]=d.split("-"); return dd ? `${+dd} ${MON[+m-1].slice(0,3)}` : MON[+m-1].slice(0,3); };
+const lrow = s => `<a href="#${s.id}" data-id="${s.id}" class="lrow"><span class="dt">${short(s.date)}</span><span><b class="mk">${esc(s.mk)}</b> <span class="t">${esc(s.t)}</span></span></a>`;
+$("c1").innerHTML = "";
 $("c2").innerHTML = LEAD ? `
-  <article class="item" style="border:0;padding:0;gap:12px">
-    <a href="#${LEAD.id}" data-id="${LEAD.id}" class="ill" tabindex="-1" aria-hidden="true" style="${flag(LEAD.mk)}"><span class="lab">${esc(LEAD.mkt)} · ${esc(C(LEAD.cat))}</span><span class="cap">${esc(LEAD.mk)}</span></a>
+  <article class="lead-art">
     ${kick(LEAD)}
     ${link(LEAD,"h1")}
     <p class="dek">${esc(LEAD.d)}</p>
-    <span class="by">${desk(LEAD.reg)} · ${fmt(LEAD.date)}</span>
-    <ul class="related">
-      ${REL.map(s=>`<li><a href="#${s.id}" data-id="${s.id}" class="lnk">${esc(s.t)}</a></li>`).join("")}
-    </ul>
+    <span class="by">${desk(LEAD.reg)} · ${fmt(LEAD.date)} · ${esc(LEAD.auth)}${vb(LEAD)}</span>
   </article>
-  <div class="duo">
-    ${DUO.map(s=>`<article class="item" style="border:0;padding:0"><a href="#${s.id}" data-id="${s.id}" class="ill sm" tabindex="-1" aria-hidden="true" style="${flag(s.mk)}"><span class="cap">${esc(s.mk)}</span></a>${kick(s)}${link(s,"h3")}<span class="by">${fmt(s.date)}</span></article>`).join("")}
-  </div>
-  ${MORE.length?`<div class="latest">${MORE.map(s=>item(s,false)).join("")}</div>`:""}` : "";
-const BRIEFS = S.filter(s=>s.brief&&!s.archive).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
-$("c3").innerHTML = BRIEFS.map(s=>`<article class="brief"><span class="kicker">${esc(s.mkt)}</span>${link(s,"h4")}<p>${esc(s.d)}</p><span class="by">${fmt(s.date)}${vb(s)}</span></article>`).join("");
-
-/* Balance the three front-page columns: the left column takes more stories and the
-   briefs column is cut so all three end at about the same height. Desktop only. */
-function balanceFront(){
-  const c3col = document.querySelector(".front .c3");
-  const bottom = (col,list) => { const k=list.lastElementChild; return k ? k.getBoundingClientRect().bottom - col.getBoundingClientRect().top : 0; };
-  const h1 = () => bottom($("c1"),$("c1")), h2 = () => bottom($("c2"),$("c2")), h3 = () => bottom(c3col,$("c3"));
-  const briefHTML = s => `<article class="brief"><span class="kicker">${esc(s.mkt)}</span>${link(s,"h4")}<p>${esc(s.d)}</p><span class="by">${fmt(s.date)}${vb(s)}</span></article>`;
-  const left = SIDE.slice(); $("c1").innerHTML = left.map(s=>item(s)).join("");
-  $("c3").innerHTML = BRIEFS.map(briefHTML).join("");
-  if(innerWidth <= 1000){ while($("c3").children.length > 6) $("c3").lastElementChild.remove(); return; }
-  let i = 0;
-  while(i < POOL.length && h1() < h2() - 120){ left.push(POOL[i++]); $("c1").innerHTML = left.map(s=>item(s)).join(""); }
-  const target = Math.max(h1(), h2());
-  while($("c3").children.length > 3 && h3() > target + 30) $("c3").lastElementChild.remove();
+  <div class="four">${FOUR.map(s=>item(s)).join("")}</div>` : "";
+{ const TD = new Date().toISOString().slice(0,10);
+  const UP = DATA.cal.filter(c=>c[0].length===10&&c[0]>=TD).sort((x,y)=>x[0].localeCompare(y[0])).slice(0,5);
+  const KD = RU?"Ключевые даты":IT?"Date chiave":ES?"Fechas clave":"Key dates", KDA = RU?"Все даты":IT?"Tutte le date":ES?"Todas las fechas":"All key dates";
+  $("c3").innerHTML = `<div>${LATEST.map(lrow).join("")}</div>` + (UP.length ? `<section class="kd" aria-label="${KD}"><h2>${KD}</h2>${UP.map(c=>{ const s=byId(c[3]);
+    return `<button type="button" class="row" data-id="${c[3]}"><b class="d">${short(c[0])}</b><span><b class="mk">${esc(s?s.mk:c[1])}</b> ${esc(c[2])}</span></button>`; }).join("")}<button type="button" class="all" id="kdAll">${KDA}</button></section>` : "");
+  const ka=$("kdAll"); if(ka) ka.addEventListener("click",()=>{ setOn("sec-dates"); $("sec-dates").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}); });
 }
-balanceFront();
-try{ document.fonts.ready.then(balanceFront) }catch(e){}
-{ let t; addEventListener("resize",()=>{ clearTimeout(t); t=setTimeout(balanceFront,200) }); }
 
 /* Rules & Tax desk */
 { const deskIds = [];
@@ -623,10 +665,12 @@ document.addEventListener("click",e=>{ const b=e.target.closest(".showall"); if(
   if(!open){ const top=g.getBoundingClientRect().top; if(top<0) g.scrollIntoView({block:"start"}); } });
 
 /* Region sections */
-$("regions").innerHTML = REG.map(r=>{ const arr=S.filter(s=>s.reg===r);
+const rrow = (s,x) => `<a href="#${s.id}" data-id="${s.id}" class="rrow${x?" xtra":""}"><b class="mk">${esc(s.mk)}</b> <span class="t">${esc(s.t)}</span></a>`;
+function rlist(arr,n,cls){ return `<div class="rlist${cls?" "+cls:""}">${arr.map((s,i)=>rrow(s,i>=n)).join("")}</div>${arr.length>n?`<button type="button" class="showall" data-n="${arr.length}" aria-expanded="false">${moreLabel(arr.length)}</button>`:""}`; }
+$("regions").innerHTML = `<div class="sec-h rg-h"><h2>${RU?"По регионам":IT?"Per regione":ES?"Por región":"By region"}</h2></div>` + REG.map(r=>{ const arr=S.filter(s=>s.reg===r), rest=arr.filter(s=>!ONFRONT.has(s.id));
   return `<section class="region" id="sec-${r.toLowerCase().replace(/\s+/g,"-")}"><div class="wrap">
     <div class="sec-h"><h2>${R(r)}</h2><span class="r">${arr.length} ${RU?plRU(arr.length,"новость","новости","новостей"):IT?(arr.length===1?"notizia":"notizie"):ES?(arr.length===1?"noticia":"noticias"):(arr.length===1?"story":"stories")} · ${new Set(arr.map(s=>s.mkt)).size} ${RU?plRU(new Set(arr.map(s=>s.mkt)).size,"рынок","рынка","рынков"):IT?"mercati":ES?"mercados":"markets"}</span></div>
-    ${grid(arr,9)}</div></section>`}).join("");
+    ${rlist(rest,3)}</div></section>`}).join("");
 
 /* Rumors section */
 { const card = (s,x) => `<article class="item${x?" xtra":""}">${kick(s)}${link(s,"h3")}<p class="dek">${esc(s.d)}</p><span class="by">${fmt(s.date)}<span class="rtag">${RTAG}</span></span>${spm(s)}</article>`;
@@ -635,7 +679,7 @@ $("regions").innerHTML = REG.map(r=>{ const arr=S.filter(s=>s.reg===r);
   <div class="sec-h"><h2>${RU?"Слухи":IT?"Indiscrezioni":ES?"Rumores":"Rumors"}</h2><span class="r">${n} ${RU?plRU(n,"сообщение","сообщения","сообщений")+" без официального подтверждения":IT?(n===1?"notizia non confermata da una fonte ufficiale":"notizie non confermate da una fonte ufficiale"):ES?(n===1?"información sin confirmar":"informaciones sin confirmar"):(n===1?"report not confirmed":"reports not confirmed")+" by an official source"}</span></div>
   <p class="arc-intro">${RU?"Сообщения прессы, еще не подтвержденные официальным источником. Они отделены от новостей. Каждое оценено по шкале Scrollpoints от 1 до 5:":IT?"Notizie di stampa non ancora confermate da una fonte ufficiale. Sono tenute separate dalle notizie. Ognuna ha un punteggio da 1 a 5 Scrollpoints:":ES?"Informaciones de prensa aún sin confirmar por una fuente oficial. Van separadas de las noticias. Cada una tiene una nota de 1 a 5 Scrollpoints:":"Press reports not yet confirmed by an official source. They are kept apart from the news. Each one is rated 1 to 5 Scrollpoints:"}</p>
   <ul class="spkey">${SPKEY.map(([k,v])=>`<li>${spm({sp:k})}<span>${esc(v)}</span></li>`).join("")}</ul>
-  <div class="rgrid">${RUM.map((s,i)=>card(s,i>=9)).join("")}</div>${n>9?`<button type="button" class="showall" data-n="${n}" aria-expanded="false">${moreLabel(n)}</button>`:""}
+  <div class="rgrid">${RUM.map((s,i)=>card(s,i>=6)).join("")}</div>${n>6?`<button type="button" class="showall" data-n="${n}" aria-expanded="false">${moreLabel(n)}</button>`:""}
 </div></section>` : "";
   if(n) $("vRum").innerHTML = `<span class="vb rumor">${RTAG}</span><b>${n}</b> ${RU?"сообщений в разделе «Слухи», с оценкой в Scrollpoints. Это не проверенные новости.":IT?"notizie nella sezione Indiscrezioni, ognuna con il suo punteggio in Scrollpoints. Non sono notizie verificate.":ES?"informaciones en la sección Rumores, con su nota en Scrollpoints. No son noticias verificadas.":"reports in the Rumors section, each rated in Scrollpoints. They are not verified news."}`;
 }
@@ -645,12 +689,20 @@ $("archive").innerHTML = `<section class="region" id="sec-archive"><div class="w
   <div class="sec-h"><h2>${RU?"Архив 2026":IT?"Archivio 2026":ES?"Archivo 2026":"2026 archive"}</h2><span class="r">${ARC.length} ${RU?plRU(ARC.length,"новость","новости","новостей")+" · с 1 января по 27 сентября 2026 года":IT?"notizie · dal 1° gennaio al 27 settembre 2026":ES?"noticias · del 1 de enero al 27 de septiembre de 2026":"stories · 1 January to 27 September 2026"}</span></div>
   <p class="arc-intro">${RU?"Более ранние новости 2026 года, написанные по официальным источникам.":IT?"Notizie precedenti del 2026, scritte a partire da fonti ufficiali.":ES?"Noticias anteriores de 2026, redactadas a partir de fuentes oficiales.":"Earlier 2026 stories, rewritten from official sources."}</p>
   ${REG.map(r=>{ const arr=ARC.filter(s=>s.reg===r); if(!arr.length) return "";
-    return `<h3 class="arc-h">${R(r)} · ${arr.length}</h3>${grid(arr,6)}`}).join("")}
+    return `<h3 class="arc-h">${R(r)} · ${arr.length}</h3>${rlist(arr,6,"cols")}`}).join("")}
 </div></section>`;
 
 /* Key dates + legend */
 const today = new Date().toISOString().slice(0,10);
-$("cal").innerHTML = DATA.cal.map(c=>`<tr class="click ${c[0].length===10&&c[0]<today?"past":""}" data-id="${c[3]}"><td class="d">${fmt(c[0])}</td><td>${esc(byId(c[3]).mkt)}</td><td>${esc(c[2])}</td></tr>`).join("");
+/* Upcoming dates first, soonest at the top; the first 12 show, the rest and past dates open with a button. */
+const CALS = (()=>{ const isPast=c=>c[0].length===10&&c[0]<today; const up=DATA.cal.filter(c=>!isPast(c)).sort((a,b)=>a[0].localeCompare(b[0])), past=DATA.cal.filter(isPast).sort((a,b)=>b[0].localeCompare(a[0]));
+  return up.map((c,i)=>[c,i<12?"":"later"]).concat(past.map(c=>[c,"past"])); })();
+$("cal").innerHTML = CALS.map(([c,k])=>`<tr class="click ${k}" data-id="${c[3]}"><td class="d">${fmt(c[0])}</td><td>${esc(byId(c[3]).mkt)}</td><td>${esc(c[2])}</td></tr>`).join("");
+{ const np=document.querySelectorAll("#cal tr.past,#cal tr.later").length;
+  if(np){ const lab=o=>o?(RU?"Свернуть":IT?"Mostra meno":ES?"Ver menos":"Show fewer"):(RU?`Все даты, включая прошедшие (${np})`:IT?`Tutte le date, anche passate (${np})`:ES?`Todas las fechas, también pasadas (${np})`:`Show all dates, past ones too (${np})`);
+    const bt=document.createElement("button"); bt.type="button"; bt.className="pastbtn"; bt.setAttribute("aria-expanded","false"); bt.textContent=lab(false);
+    bt.addEventListener("click",()=>{ const o=document.querySelector(".lower").classList.toggle("showpast"); bt.setAttribute("aria-expanded",o); bt.textContent=lab(o); });
+    document.querySelector(".lower .tbl").after(bt); } }
 const vc={official:0,partial:0,press:0}; S.forEach(s=>vc[s.v]++);
 $("vO").textContent=vc.official;
 
@@ -741,6 +793,7 @@ addEventListener("hashchange",fromHash);
                   none:"Sin resultados. Prueba IT, KSA, impuesto o multa.", more:n=>`${n} más. Afina la búsqueda.`, rum:"Sin confirmar"}
           : {none:"No match. Try IT, KSA, tax or fine.", more:n=>`${n} more. Narrow the search.`, rum:"Unconfirmed"};
   if(T.ph){ inp.placeholder=T.ph; inp.setAttribute("aria-label",T.lab); document.querySelector(".find .hint").innerHTML=T.hint; }
+  if(matchMedia("(max-width:680px)").matches) inp.placeholder = RU?"Рынок, регулятор или слово":IT?"Mercato, regolatore o parola":ES?"Mercado, regulador o palabra":"Market, regulator or keyword";
   const norm = v => String(v||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
   const POOL = ALL.concat(RUM);
   const MKS = new Set(POOL.map(s=>s.mk));
