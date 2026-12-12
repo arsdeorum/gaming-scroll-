@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 
 <title>The Gaming Scroll Daily</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -9,7 +9,7 @@
 /* Layout: Italian business daily. Centred serif masthead, region nav, salmon key-figure strip, three-column front page (top stories / lead / briefs), Rules & Tax desk, one section per region, key dates. Articles open in a reading overlay. */
 :root{
   --paper:#FFFFFF; --salmon:#FBE9DD; --salmon-2:#F4D6C3; --ink:#14181F; --muted:#5A616B; --rule:#E2DCD6;
-  --navy:#0B2E59; --red:#C0182C; --up:#0E7A4E; --amber:#A8650A; --onnavy:#FFFFFF; --veil:rgba(20,24,31,.55);
+  --navy:#0B2E59; --red:#C0182C; --up:#0E7A4E; --amber:#8F5508; --onnavy:#FFFFFF; --veil:rgba(20,24,31,.55);
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
   --ease-out:cubic-bezier(0.23,1,0.32,1);
@@ -160,9 +160,12 @@ tr.past td{opacity:.55}
 .legend .vb.official{color:var(--up)}
 
 footer{border-top:3px solid var(--ink)}
-footer .wrap{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:24px;padding-block:28px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1.2fr 1fr;gap:24px 32px;padding-block:28px 36px}
+footer ul.two{grid-template-columns:1fr 1fr;column-gap:20px}
+footer li a{display:inline-block;padding:4px 0}
+@media (hover:hover) and (pointer:fine){footer li a:hover{color:var(--navy);text-decoration:underline}}
 footer .name{font:800 26px var(--serif)}
-footer h5{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+footer .fh{margin:0 0 8px;font-family:var(--sans);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:14px}
 footer p{font-size:13px;color:var(--muted);margin:6px 0 0}
 
@@ -226,6 +229,10 @@ footer p{font-size:13px;color:var(--muted);margin:6px 0 0}
   .desk-grid,.lower .wrap{grid-template-columns:1fr}
   .rgrid{grid-template-columns:1fr 1fr}
   footer .wrap{grid-template-columns:1fr 1fr}
+  footer .fb{grid-column:1/-1}
+}
+@media (max-width:520px){
+  footer ul.two{grid-template-columns:1fr}
 }
 @media (max-width:680px){
   .front .wrap{grid-template-columns:1fr}
@@ -244,7 +251,7 @@ footer p{font-size:13px;color:var(--muted);margin:6px 0 0}
 .lead-art{display:grid;gap:12px;padding-bottom:24px;border-bottom:1px solid var(--rule)}
 .four{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px}
 .four .item{border:0;padding:0}
-.four .item h3{font-size:21px;line-height:1.25}
+.four .item h2{font-size:21px;line-height:1.25;font-weight:700}
 .four .dek{font-size:15px}
 .mk{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--navy)}
 .lrow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.35}
@@ -295,8 +302,21 @@ footer p{font-size:13px;color:var(--muted);margin:6px 0 0}
   .btn,.langs button{min-height:44px}
   .langs button{min-width:40px}
 }
+.skip{position:absolute;left:8px;top:-60px;z-index:30;background:var(--navy);color:var(--onnavy);padding:10px 14px;font-weight:700;border-radius:3px}
+.skip:focus{top:8px}
+main:focus{outline:none}
+.strip{position:relative}
+.strip .tick{position:absolute;right:max(8px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:2;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid #4A525E;border-radius:50%;background:#14181F;color:#ECE7E2;cursor:pointer}
+.strip.paused .track{animation-play-state:paused}
+.strip .wrap{padding-right:48px}
+.showall,.pastbtn{min-height:40px}
+.qa .tabs button{min-height:36px;padding:4px 12px}
+.kd .all{min-height:40px}
+@media (max-width:680px){.showall,.pastbtn,.kd .all,.qa .tabs button{min-height:44px}.strip .tick{width:40px;height:40px}}
 </style>
 
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
 <div class="util"><div class="wrap">
   <span id="date">Sunday 22 November 2026</span>
   <a href="/terminal/" class="lnk" style="font-weight:600;color:var(--navy)">Terminal view</a>
@@ -306,13 +326,15 @@ footer p{font-size:13px;color:var(--muted);margin:6px 0 0}
   </div>
 </div></div>
 
-<header class="mast"><div class="wrap">
+<div class="mast"><div class="wrap">
   <a href="#" class="name">The Gaming Scroll</a>
   <div class="sub"><span>The daily of regulated iGaming</span><span hidden>·</span><span hidden><b id="nStories">0</b> stories</span><span>·</span><span><b id="nMarkets">0</b> markets</span><span hidden>·</span><span hidden><b id="nArc">0</b> in the 2026 archive</span><span>·</span><span>6 regions</span></div>
-</div></header>
+</div></div>
+</header>
 
 <nav class="nav" aria-label="Sections"><ul id="nav"></ul></nav>
 
+<main id="main" tabindex="-1">
 <div class="find"><div class="wrap"><div class="bar" role="search">
   <label for="find" aria-hidden="true">&gt;</label>
   <input id="find" type="text" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="findRes" aria-autocomplete="list" aria-label="Search stories" placeholder="Type a market (IT, BR, NZ), a regulator (KSA) or a keyword (tax, fine), then Enter">
@@ -320,7 +342,7 @@ footer p{font-size:13px;color:var(--muted);margin:6px 0 0}
   <ul class="res" id="findRes" role="listbox" hidden></ul>
 </div></div></div>
 
-<div class="strip" aria-label="Key figures"><div class="wrap" id="strip"></div></div>
+<div class="strip" role="region" aria-label="Key figures"><button type="button" class="tick" id="tick" aria-pressed="false" aria-label="Pause the figures"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button><div class="wrap" id="strip"></div></div>
 
 <div class="breaking"><div class="wrap"><span class="kicker red">Today</span><a href="#bg-narodno-sabranie-gambling-act-second-reading-dec8" class="lnk" data-id="bg-narodno-sabranie-gambling-act-second-reading-dec8">Bulgaria's parliament adopted Gambling Act changes with a wide advertising ban at second reading on 8 December.</a></div></div>
 
@@ -368,12 +390,12 @@ footer p{font-size:13px;color:var(--muted);margin:6px 0 0}
     </div>
   </div>
 </div></section>
+</main>
 
 <footer><div class="wrap">
-  <div><div class="name">The Gaming Scroll</div><p>Independent news on licensed online gambling.</p><p>Press: <span style="user-select:all">press@gamingscroll.example</span></p></div>
-  <div><h5>Regions</h5><ul><li>Europe</li><li>Latin America</li><li>Caribbean</li></ul></div>
-  <div><h5>&nbsp;</h5><ul><li>Africa</li><li>Asia</li><li>Oceania</li></ul></div>
-  <div><h5>About</h5><ul><li>Editorial standards</li><li>Use of AI</li><li>Corrections</li><li>Contact</li></ul></div>
+  <div class="fb"><div class="name">The Gaming Scroll</div><p>Independent news on licensed online gambling.</p></div>
+  <nav aria-label="Regions"><h2 class="fh">Regions</h2><ul class="two"><li><a href="#sec-europe">Europe</a></li><li><a href="#sec-latin-america">Latin America</a></li><li><a href="#sec-caribbean">Caribbean</a></li><li><a href="#sec-africa">Africa</a></li><li><a href="#sec-asia">Asia</a></li><li><a href="#sec-oceania">Oceania</a></li></ul></nav>
+  <nav aria-label="About"><h2 class="fh">About</h2><ul><li><a href="/about/editorial-standards/">Editorial standards</a></li><li><a href="/about/use-of-ai/">Use of AI</a></li><li><a href="/about/corrections/">Corrections</a></li><li><a href="/about/contact/">Contact</a></li></ul></nav>
 </div></footer>
 
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="artH"><article class="art" id="art"></article></div>
@@ -471,9 +493,9 @@ if(ES){
     if(p[1]) p[1].innerHTML='<span class="vb official">Oficial</span><b id="vO"></b> noticias, cada una comprobada con el texto oficial.';
     if(p[2]) p[2].textContent="Cada artículo enumera sus fuentes al final, con las oficiales marcadas."; }
   { const ps=document.querySelectorAll("footer p"); if(ps[0]) ps[0].textContent="Noticias independientes sobre el juego online con licencia."; if(ps[1]) ps[1].firstChild.nodeValue="Prensa: "; }
-  document.querySelectorAll("footer h5").forEach(h=>{ if(h.textContent==="Regions") h.textContent="Regiones"; if(h.textContent==="About") h.textContent="Acerca de"; });
+  document.querySelectorAll("footer h2.fh").forEach(h=>{ if(h.textContent==="Regions") h.textContent="Regiones"; if(h.textContent==="About") h.textContent="Acerca de"; });
   const FT={"Europe":"Europa","Latin America":"América Latina","Caribbean":"Caribe","Africa":"África","Oceania":"Oceanía","Editorial standards":"Normas editoriales","Use of AI":"Uso de la IA","Corrections":"Correcciones","Contact":"Contacto"};
-  document.querySelectorAll("footer li").forEach(li=>{ if(FT[li.textContent]) li.textContent=FT[li.textContent] });
+  document.querySelectorAll("footer li a").forEach(li=>{ if(FT[li.textContent]) li.textContent=FT[li.textContent] });
   document.querySelectorAll('a[href="/terminal/"]').forEach(a=>{ a.href="/es/terminal/"; a.textContent="Vista terminal" });
 }
 if(IT){
@@ -494,9 +516,9 @@ if(IT){
     if(p[1]) p[1].innerHTML='<span class="vb official">Ufficiale</span><b id="vO"></b> notizie, ognuna verificata sul testo ufficiale.';
     if(p[2]) p[2].textContent="Ogni articolo elenca le fonti in fondo, con quelle ufficiali evidenziate."; }
   { const ps=document.querySelectorAll("footer p"); if(ps[0]) ps[0].textContent="Notizie indipendenti sul gioco online con licenza."; if(ps[1]) ps[1].firstChild.nodeValue="Stampa: "; }
-  document.querySelectorAll("footer h5").forEach(h=>{ if(h.textContent==="Regions") h.textContent="Regioni"; if(h.textContent==="About") h.textContent="Chi siamo"; });
+  document.querySelectorAll("footer h2.fh").forEach(h=>{ if(h.textContent==="Regions") h.textContent="Regioni"; if(h.textContent==="About") h.textContent="Chi siamo"; });
   const FT={"Latin America":"America Latina","Caribbean":"Caraibi","Editorial standards":"Linee editoriali","Use of AI":"Uso dell'IA","Corrections":"Rettifiche","Contact":"Contatti"};
-  document.querySelectorAll("footer li").forEach(li=>{ if(FT[li.textContent]) li.textContent=FT[li.textContent] });
+  document.querySelectorAll("footer li a").forEach(li=>{ if(FT[li.textContent]) li.textContent=FT[li.textContent] });
   document.querySelectorAll('a[href="/terminal/"]').forEach(a=>{ a.href="/it/terminal/"; a.textContent="Vista terminale" });
 }
 if(RU){
@@ -517,12 +539,20 @@ if(RU){
     if(p[1]) p[1].innerHTML='<span class="vb official">Официально</span><b id="vO"></b> новостей, каждая проверена по официальному тексту.';
     if(p[2]) p[2].textContent="В конце каждой статьи перечислены источники, официальные отмечены."; }
   { const ps=document.querySelectorAll("footer p"); if(ps[0]) ps[0].textContent="Независимые новости о лицензированных онлайн-азартных играх."; if(ps[1]) ps[1].firstChild.nodeValue="Пресса: "; }
-  document.querySelectorAll("footer h5").forEach(h=>{ if(h.textContent==="Regions") h.textContent="Регионы"; if(h.textContent==="About") h.textContent="О нас"; });
+  document.querySelectorAll("footer h2.fh").forEach(h=>{ if(h.textContent==="Regions") h.textContent="Регионы"; if(h.textContent==="About") h.textContent="О нас"; });
   const FT={"Europe":"Европа","Latin America":"Латинская Америка","Caribbean":"Карибский бассейн","Africa":"Африка","Asia":"Азия","Oceania":"Океания","Editorial standards":"Редакционные стандарты","Use of AI":"Использование ИИ","Corrections":"Исправления","Contact":"Контакты"};
-  document.querySelectorAll("footer li").forEach(li=>{ if(FT[li.textContent]) li.textContent=FT[li.textContent] });
+  document.querySelectorAll("footer li a").forEach(li=>{ if(FT[li.textContent]) li.textContent=FT[li.textContent] });
   document.querySelectorAll('a[href="/terminal/"]').forEach(a=>{ a.href="/terminal/?lang=ru"; a.textContent="Терминал" });
 }
 document.querySelector(".util .r").insertAdjacentHTML("afterbegin", langSwitch("langs"));
+document.querySelectorAll('footer a[href^="/about/"]').forEach(a=>{ a.setAttribute("href",(RU?"/ru":IT?"/it":ES?"/es":"")+a.getAttribute("href")) });
+/* Accessibility helpers: skip link and ticker pause, in the page language. */
+{ const sk=document.querySelector(".skip"); if(sk) sk.textContent = RU?"Перейти к содержанию":IT?"Vai al contenuto":ES?"Ir al contenido":"Skip to content";
+  const tb=document.getElementById("tick"), st=document.querySelector(".strip");
+  const lab=o=>o?(RU?"Запустить цифры":IT?"Riprendi le cifre":ES?"Reanudar las cifras":"Play the figures"):(RU?"Остановить цифры":IT?"Ferma le cifre":ES?"Detener las cifras":"Pause the figures");
+  const ic=o=>o?'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 5l11 7-11 7z"/></svg>':'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>';
+  if(tb&&st){ tb.setAttribute("aria-label",lab(false)); tb.addEventListener("click",()=>{ const o=st.classList.toggle("paused"); tb.setAttribute("aria-pressed",o); tb.setAttribute("aria-label",lab(o)); tb.innerHTML=ic(o); }); } }
+
 const ALL = DATA.stories.slice().sort((a,b)=>b.date.localeCompare(a.date));
 const S = ALL.filter(s=>!s.archive), ARC = ALL.filter(s=>s.archive);
 const byId = id => ALL.find(s=>s.id===id) || RUM.find(s=>s.id===id);
@@ -550,7 +580,7 @@ const vb = s => s.v==="official" ? "" : `<span class="vb ${s.v}">${VLAB[s.v]}</s
 const kick = s => `<span class="kicker">${esc(s.mkt)} · ${esc(C(s.cat))}</span>`;
 const link = (s,tag,inner) => `<a href="#${s.id}" data-id="${s.id}"><${tag}>${inner||esc(s.t)}</${tag}></a>`;
 const desk = r => RU ? `Редакция: ${R(r)}` : IT ? `Redazione ${R(r)}` : ES ? `Redacción ${R(r)}` : `${r} Desk`;
-const item = (s,dek=true) => `<article class="item">${kick(s)}${link(s,"h3")}${dek?`<p class="dek">${esc(s.d)}</p>`:""}<span class="by">${fmt(s.date)}${vb(s)}</span></article>`;
+const item = (s,dek=true,tag="h3") => `<article class="item">${kick(s)}${link(s,tag)}${dek?`<p class="dek">${esc(s.d)}</p>`:""}<span class="by">${fmt(s.date)}${vb(s)}</span></article>`;
 
 $("nStories").textContent = S.length;
 $("nMarkets").textContent = new Set(S.map(s=>s.mkt)).size;
@@ -593,7 +623,7 @@ $("c2").innerHTML = LEAD ? `
     <p class="dek">${esc(LEAD.d)}</p>
     <span class="by">${desk(LEAD.reg)} · ${fmt(LEAD.date)} · ${esc(LEAD.auth)}${vb(LEAD)}</span>
   </article>
-  <div class="four">${FOUR.map(s=>item(s)).join("")}</div>` : "";
+  <div class="four">${FOUR.map(s=>item(s,true,"h2")).join("")}</div>` : "";
 { const TD = new Date().toISOString().slice(0,10);
   const UP = DATA.cal.filter(c=>c[0].length===10&&c[0]>=TD).sort((x,y)=>x[0].localeCompare(y[0])).slice(0,5);
   const KD = RU?"Ключевые даты":IT?"Date chiave":ES?"Fechas clave":"Key dates", KDA = RU?"Все даты":IT?"Tutte le date":ES?"Todas las fechas":"All key dates";
