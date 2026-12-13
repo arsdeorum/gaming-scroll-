@@ -203,7 +203,7 @@ def page(l, key):
     body = "".join((f"<h2>{html.escape(h)}</h2>" if h else "") + p for h, p in BODY[key][l](l))
     langs = "".join(f'<a href="{PREFIX[x]}/about/{key}/" lang="{x}" hreflang="{x}"' + (' aria-current="page"' if x == l else "") + f">{x.upper()}</a>" for x in LANGS)
     alts = "".join(f'<link rel="alternate" hreflang="{x}" href="https://gamingscroll.net{PREFIX[x]}/about/{key}/">' for x in LANGS)
-    more = "".join(f"<li>{link(l, k)}</li>" for k in PAGES if k != key)
+    more = "".join(f"<li>{link(l, k)}</li>" for k in PAGES if k not in (key, "use-of-ai"))
     return f"""<!doctype html>
 <html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{html.escape(title)} | The Gaming Scroll</title>
