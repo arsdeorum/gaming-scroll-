@@ -395,7 +395,7 @@ main:focus{outline:none}
 <footer><div class="wrap">
   <div class="fb"><div class="name">The Gaming Scroll</div><p>Independent news on licensed online gambling.</p></div>
   <nav aria-label="Regions"><h2 class="fh">Regions</h2><ul class="two"><li><a href="#sec-europe">Europe</a></li><li><a href="#sec-latin-america">Latin America</a></li><li><a href="#sec-caribbean">Caribbean</a></li><li><a href="#sec-africa">Africa</a></li><li><a href="#sec-asia">Asia</a></li><li><a href="#sec-oceania">Oceania</a></li></ul></nav>
-  <nav aria-label="About"><h2 class="fh">About</h2><ul><li><a href="/about/editorial-standards/">Editorial standards</a></li><li><a href="/about/use-of-ai/">Use of AI</a></li><li><a href="/about/corrections/">Corrections</a></li><li><a href="/about/contact/">Contact</a></li></ul></nav>
+  <nav aria-label="About"><h2 class="fh">About</h2><ul><li><a href="/about/editorial-standards/">Editorial standards</a></li><li><a href="/about/corrections/">Corrections</a></li><li><a href="/about/contact/">Contact</a></li></ul></nav>
 </div></footer>
 
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="artH"><article class="art" id="art"></article></div>
@@ -494,7 +494,7 @@ if(ES){
     if(p[2]) p[2].textContent="Cada artículo enumera sus fuentes al final, con las oficiales marcadas."; }
   { const ps=document.querySelectorAll("footer p"); if(ps[0]) ps[0].textContent="Noticias independientes sobre el juego online con licencia."; if(ps[1]) ps[1].firstChild.nodeValue="Prensa: "; }
   document.querySelectorAll("footer h2.fh").forEach(h=>{ if(h.textContent==="Regions") h.textContent="Regiones"; if(h.textContent==="About") h.textContent="Acerca de"; });
-  const FT={"Europe":"Europa","Latin America":"América Latina","Caribbean":"Caribe","Africa":"África","Oceania":"Oceanía","Editorial standards":"Normas editoriales","Use of AI":"Uso de la IA","Corrections":"Correcciones","Contact":"Contacto"};
+  const FT={"Europe":"Europa","Latin America":"América Latina","Caribbean":"Caribe","Africa":"África","Oceania":"Oceanía","Editorial standards":"Normas editoriales","Corrections":"Correcciones","Contact":"Contacto"};
   document.querySelectorAll("footer li a").forEach(li=>{ if(FT[li.textContent]) li.textContent=FT[li.textContent] });
   document.querySelectorAll('a[href="/terminal/"]').forEach(a=>{ a.href="/es/terminal/"; a.textContent="Vista terminal" });
 }
@@ -517,7 +517,7 @@ if(IT){
     if(p[2]) p[2].textContent="Ogni articolo elenca le fonti in fondo, con quelle ufficiali evidenziate."; }
   { const ps=document.querySelectorAll("footer p"); if(ps[0]) ps[0].textContent="Notizie indipendenti sul gioco online con licenza."; if(ps[1]) ps[1].firstChild.nodeValue="Stampa: "; }
   document.querySelectorAll("footer h2.fh").forEach(h=>{ if(h.textContent==="Regions") h.textContent="Regioni"; if(h.textContent==="About") h.textContent="Chi siamo"; });
-  const FT={"Latin America":"America Latina","Caribbean":"Caraibi","Editorial standards":"Linee editoriali","Use of AI":"Uso dell'IA","Corrections":"Rettifiche","Contact":"Contatti"};
+  const FT={"Latin America":"America Latina","Caribbean":"Caraibi","Editorial standards":"Linee editoriali","Corrections":"Rettifiche","Contact":"Contatti"};
   document.querySelectorAll("footer li a").forEach(li=>{ if(FT[li.textContent]) li.textContent=FT[li.textContent] });
   document.querySelectorAll('a[href="/terminal/"]').forEach(a=>{ a.href="/it/terminal/"; a.textContent="Vista terminale" });
 }
@@ -540,7 +540,7 @@ if(RU){
     if(p[2]) p[2].textContent="В конце каждой статьи перечислены источники, официальные отмечены."; }
   { const ps=document.querySelectorAll("footer p"); if(ps[0]) ps[0].textContent="Независимые новости о лицензированных онлайн-азартных играх."; if(ps[1]) ps[1].firstChild.nodeValue="Пресса: "; }
   document.querySelectorAll("footer h2.fh").forEach(h=>{ if(h.textContent==="Regions") h.textContent="Регионы"; if(h.textContent==="About") h.textContent="О нас"; });
-  const FT={"Europe":"Европа","Latin America":"Латинская Америка","Caribbean":"Карибский бассейн","Africa":"Африка","Asia":"Азия","Oceania":"Океания","Editorial standards":"Редакционные стандарты","Use of AI":"Использование ИИ","Corrections":"Исправления","Contact":"Контакты"};
+  const FT={"Europe":"Европа","Latin America":"Латинская Америка","Caribbean":"Карибский бассейн","Africa":"Африка","Asia":"Азия","Oceania":"Океания","Editorial standards":"Редакционные стандарты","Corrections":"Исправления","Contact":"Контакты"};
   document.querySelectorAll("footer li a").forEach(li=>{ if(FT[li.textContent]) li.textContent=FT[li.textContent] });
   document.querySelectorAll('a[href="/terminal/"]').forEach(a=>{ a.href="/terminal/?lang=ru"; a.textContent="Терминал" });
 }
