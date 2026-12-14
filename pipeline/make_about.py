@@ -7,7 +7,7 @@ Edit the texts below and run the script again. No em dashes (site rule).
 import html, os
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CONTACT_EMAIL = "press@gamingscroll.example"  # TODO: replace with the real address
+CONTACT_EMAIL = "press@gamingscroll.net"  # TODO: replace with the real address
 
 LANGS = ["en", "it", "es", "ru"]
 PREFIX = {"en": "", "it": "/it", "es": "/es", "ru": "/ru"}
