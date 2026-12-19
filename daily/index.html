@@ -313,6 +313,10 @@ main:focus{outline:none}
 .qa .tabs button{min-height:36px;padding:4px 12px}
 .kd .all{min-height:40px}
 @media (max-width:680px){.showall,.pastbtn,.kd .all,.qa .tabs button{min-height:44px}.strip .tick{width:40px;height:40px}}
+/* Unslop polish (19 Dec 2026): a newspaper search box without the terminal prompt and key hints, the operators panel at full width. */
+.find label,.find .hint{display:none}
+.find .bar{padding:0 14px}
+.qa{max-width:none}
 </style>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -595,6 +599,9 @@ $("nav").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b)
 document.querySelector(".lower").id = "sec-dates";
 function setOn(id){ document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x.dataset.t===id)); }
 
+/* Key figures: one unit style (m, bn, k) and no repeats of the same figure for the same market (unslop, 19 Dec 2026). */
+(function(){ const seen=new Set(); if(!ES&&!IT&&!RU) DATA.fig.forEach(f=>{ f[0]=String(f[0]).replace(/(\d)\s?million\b/gi,"$1m").replace(/(\d)\s?billion\b/gi,"$1bn").replace(/(\d)M\b/g,"$1m").replace(/(\d)B\b/g,"$1bn").replace(/(\d)K\b/g,"$1k"); });
+  DATA.fig = DATA.fig.filter(f=>{ const k=f[2]+"|"+String(f[0]).replace(/\s+/g,"").toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; }); })();
 /* Key figure strip */
 { const fq = (f,dup) => `<button type="button" class="q" data-id="${f[3]}"${dup?' aria-hidden="true" tabindex="-1"':""}><span>${esc(f[2])} · ${esc(f[1])}</span><b>${esc(f[0])}</b></button>`;
   $("strip").innerHTML = `<div class="track">${DATA.fig.map(f=>fq(f,false)).join("")}${DATA.fig.map(f=>fq(f,true)).join("")}</div>`; }
@@ -610,7 +617,7 @@ function flag(mk){ const c = FLAGS[mk]; if(!c) return "";
   return `--flag:linear-gradient(90deg,${g});--fink:${light(c[0])?"#14181F":"#FFFFFF"}`; }
 /* Front page: picks the newest stories automatically on every update. */
 const FP = S.filter(s=>!s.brief&&!s.archive).map((s,i)=>[s,i]).sort((x,y)=>y[0].date.localeCompare(x[0].date)||x[1]-y[1]).map(x=>x[0]);
-const LEAD = FP[0], FOUR = FP.slice(1,5), LATEST = FP.slice(5,13);
+const LEAD = FP[0], FOUR = FP.slice(1,7), LATEST = FP.slice(7,15);
 /* Each story shows once on the front page; the region blocks below skip these. */
 const ONFRONT = new Set([LEAD,...FOUR,...LATEST].filter(Boolean).map(s=>s.id));
 const short = d => { const [y,m,dd]=d.split("-"); return dd ? `${+dd} ${MON[+m-1].slice(0,3)}` : MON[+m-1].slice(0,3); };

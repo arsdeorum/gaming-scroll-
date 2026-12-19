@@ -174,6 +174,11 @@ tbody tr.click{cursor:pointer}
   .clock .hide-s,.cmd .hint,.bar .hide-s{display:none}
   .blot{max-height:400px}
 }
+/* Unslop polish (19 Dec 2026): amber kept for the brand, selection and figures; the summary reads in the text colour;
+   no dot on every official row (only partial and press stories keep a marker); LIVE no longer blinks. */
+.rd{color:#fff;font-weight:500}
+.blot .v-official{visibility:hidden}
+.live::before{animation:none}
 </style>
 
 <header class="head"><div class="wrap">
@@ -472,6 +477,9 @@ function renderMon(){
 function statics(){
 $("fkeys").innerHTML = REG.map((r,i)=>`<button type="button" data-v="${r}"><span>${i+1}</span>${RLAB[r]}<em>${r==="All"?S.length:S.filter(s=>s.reg===r).length}</em></button>`).join("");
 }
+/* Key figures: one unit style (m, bn, k) and no repeats of the same figure for the same market (unslop, 19 Dec 2026). */
+(function(){ const seen=new Set(); if(!ES&&!IT&&!RU) DATA.fig.forEach(f=>{ f[0]=String(f[0]).replace(/(\d)\s?million\b/gi,"$1m").replace(/(\d)\s?billion\b/gi,"$1bn").replace(/(\d)M\b/g,"$1m").replace(/(\d)B\b/g,"$1bn").replace(/(\d)K\b/g,"$1k"); });
+  DATA.fig = DATA.fig.filter(f=>{ const k=f[2]+"|"+String(f[0]).replace(/\s+/g,"").toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; }); })();
 const tk = DATA.fig.map(f=>`<li><span>${f[2]}</span><b>${f[0]}</b>${esc(f[1])}</li>`).join("");
 $("tick").innerHTML = tk + tk.replace(/<li>/g,'<li aria-hidden="true">');
 /* Ticker runs at a fixed reading speed, however many figures it holds. */
