@@ -50,6 +50,7 @@ h1,h2,h3,h4{font-family:var(--serif);margin:0;text-wrap:balance;color:var(--ink)
 .btn:active,.q:active,.qa .tabs button:active,.art .x:active{transform:scale(0.97)}
 .btn.fill{background:var(--navy);color:var(--onnavy)}
 .mast{text-align:center;padding-block:22px 14px}
+.spx{background:var(--salmon);border-bottom:1px solid var(--rule)}.spx a{display:block;padding:12px 0;color:var(--ink);text-decoration:none;font-family:var(--serif);font-size:17px;line-height:1.35}.spx a:hover span{text-decoration:underline}.spx b{font-family:var(--sans);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#B3122E;margin-right:6px}
 .mast .name{font-family:var(--serif);font-weight:800;font-size:clamp(40px,7vw,76px);line-height:1;letter-spacing:-.015em}
 .mast .sub{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
 .mast .sub b{color:var(--ink);font-weight:600}
@@ -339,6 +340,7 @@ main:focus{outline:none}
 <nav class="nav" aria-label="Sections"><ul id="nav"></ul></nav>
 
 <main id="main" tabindex="-1">
+<div class="spx"><div class="wrap"><a id="spx" href="/specials/italy-supplier-register/"><b id="spxK">Special dossier</b> <span id="spxT">Italy will charge game suppliers EUR 20,000 for each operator they serve. Who can afford to stay?</span></a></div></div>
 <div class="find"><div class="wrap"><div class="bar" role="search">
   <label for="find" aria-hidden="true">&gt;</label>
   <input id="find" type="text" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="findRes" aria-autocomplete="list" aria-label="Search stories" placeholder="Type a market (IT, BR, NZ), a regulator (KSA) or a keyword (tax, fine), then Enter">
@@ -435,6 +437,7 @@ const LANG = (()=>{ const q=new URLSearchParams(location.search).get("lang"); if
   if(SITE){ const m=location.pathname.match(/^\/(es|ru|it)(\/|$)/); return m ? m[1] : "en"; }
   try{ const v=localStorage.getItem("gs-lang"); return v==="es"||v==="ru"||v==="it" ? v : "en" }catch(e){ return "en" } })();
 const ES = LANG==="es", RU = LANG==="ru", IT = LANG==="it";
+(function(){ const a=document.getElementById("spx"); if(!a||!IT) return; a.href="/it/specials/italy-supplier-register/"; document.getElementById("spxK").textContent="Dossier speciale"; document.getElementById("spxT").textContent="L'Italia chiederà ai fornitori di gioco 20.000 euro per ogni concessione servita. Chi può permettersi di restare?"; })();
 function setLang(l){ if(l===LANG) return; try{ localStorage.setItem("gs-lang",l) }catch(e){}
   if(SITE){ const base=(PAGE==="terminal"?"/terminal/":"/"); location.assign((l==="es"?"/es"+base:l==="it"?"/it"+base:l==="ru"?base+"?lang=ru":base)+location.hash); return; }
   const u=new URL(location.href); if(u.searchParams.has("lang")){ u.searchParams.set("lang",l); location.replace(u.href) } else location.reload(); }
