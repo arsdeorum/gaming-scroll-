@@ -59,5 +59,13 @@ footer{border-top:3px solid var(--ink)}footer .wrap{padding-block:20px 32px;font
 <a class="back" href="/">Back to the front page</a>
 </div></main>
 <footer><div class="wrap"><b>The Gaming Scroll</b>Independent news on licensed online gambling.</div></footer>
+<script>/* count dossier downloads as /dl/... in the visit stats */
+document.querySelectorAll('.dl a').forEach(function(a){a.addEventListener('click',function(){try{
+if(navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl)return;
+var p=/_IT\.pdf$/.test(a.getAttribute('href'))?'/dl/supplier-register-IT.pdf':'/dl/supplier-register-EN.pdf';
+var b=JSON.stringify({t:"pv",p:p,r:document.referrer||"",w:window.innerWidth||0});
+if(!(navigator.sendBeacon&&navigator.sendBeacon("/api/hit",new Blob([b],{type:"application/json"}))))fetch("/api/hit",{method:"POST",body:b,keepalive:true,headers:{"content-type":"application/json"}});
+}catch(e){}})});
+</script>
 <script src="/t.js" defer></script>
 </body></html>
